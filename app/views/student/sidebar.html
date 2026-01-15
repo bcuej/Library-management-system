@@ -1,0 +1,66 @@
+<!-- 学生侧边栏 -->
+<div class="student-sidebar-inner" ng-controller="StudentLayoutCtrl">
+    <!-- 侧边栏顶部标题 -->
+    <div class="sidebar-header">
+        <h3>图书管理系统</h3>
+        <p class="sidebar-subtitle">读者服务</p>
+    </div>
+    
+    <!-- 导航菜单 -->
+    <nav class="sidebar-nav">
+        <ul class="nav-menu">
+            <li ng-class="{active: isActive('/books')}">
+                <a href="#/books" class="nav-link">
+                    <span class="nav-icon"></span>
+                    <span class="nav-text">图书查询</span>
+                </a>
+            </li>
+            <li ng-class="{active: isActive('/myBorrow')}">
+                <a href="#/myBorrow" class="nav-link">
+                    <span class="nav-icon"></span>
+                    <span class="nav-text">我的借阅</span>
+                </a>
+            </li>
+            <li ng-class="{active: isActive('/favorites')}">
+                <a href="#/favorites" class="nav-link">
+                    <span class="nav-icon"></span>
+                    <span class="nav-text">我的收藏</span>
+                </a>
+            </li>
+            <li ng-class="{active: isActive('/reservations')}">
+                <a href="#/reservations" class="nav-link">
+                    <span class="nav-icon"></span>
+                    <span class="nav-text">我的预约</span>
+                </a>
+            </li>
+            <li ng-class="{active: isActive('/notifications')}">
+                <a href="#/notifications" class="nav-link">
+                    <span class="nav-icon"></span>
+                    <span class="nav-text">消息通知</span>
+                </a>
+            </li>
+            <li ng-class="{active: isActive('/profile')}">
+                <a href="#/profile" class="nav-link">
+                    <span class="nav-icon"></span>
+                    <span class="nav-text">个人信息</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    
+    <!-- 侧边栏底部用户信息 -->
+    <div class="sidebar-footer">
+        <div class="student-info">
+            <div class="student-name">
+                <span class="glyphicon glyphicon-user"></span>
+                <span>{{currentUser.Student_name || '读者'}}</span>
+            </div>
+        </div>
+        <div class="sidebar-actions">
+            <a href="#" ng-click="logout($event)" class="logout-btn">
+                <span class="glyphicon glyphicon-log-out"></span>
+                <span>退出</span>
+            </a>
+        </div>
+    </div>
+</div>

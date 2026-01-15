@@ -1,0 +1,93 @@
+<!-- 图书详情页面 -->
+<div class="student-main-container">
+    <!-- 内容区域 -->
+    <div class="container-fluid" ng-if="!loading && book">
+        <div class="row">
+            <div class="col-md-12">
+                <ol class="breadcrumb">
+                    <li><a href="#/books">图书列表</a></li>
+                    <li class="active">图书详情</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="row">
+            <!-- 左侧：图书封面 -->
+            <div class="col-md-4">
+                <div class="book-cover">
+                    <img ng-src="{{book.imageName ? '/images/books/' + book.imageName : '/images/default-book.jpg'}}" 
+                         alt="{{book.Book_name}}" 
+                         class="img-responsive img-thumbnail"
+                         style="max-height: 400px; width: 100%;">
+                </div>
+            </div>
+            
+            <!-- 右侧：图书信息 -->
+            <div class="col-md-8">
+                <h2>{{book.Book_name}}</h2>
+                <hr>
+                
+                <table class="table table-bordered">
+                    <tr>
+                        <th width="120">作者</th>
+                        <td>{{book.Writer}}</td>
+                    </tr>
+                    <tr>
+                        <th>分类</th>
+                        <td>{{book.Sort_name}}</td>
+                    </tr>
+                    <tr>
+                        <th>出版社</th>
+                        <td>{{book.Pub_company || '未知'}}</td>
+                    </tr>
+                    <tr>
+                        <th>出版日期</th>
+                        <td>{{book.Pub_date | date:'yyyy-MM-dd'}}</td>
+                    </tr>
+                    <tr>
+                        <th>价格</th>
+                        <td>¥{{book.Price || '0.00'}}</td>
+                    </tr>
+                    <tr>
+                        <th>库存</th>
+                        <td>
+                            <span class="label" ng-class="{'label-success': book.Current_num > 0, 'label-danger': book.Current_num <= 0}">
+                                {{book.Current_num}} / {{book.Total_num}}
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+                
+                <!-- 操作按钮 -->
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-primary" ng-click="borrow()" ng-disabled="book.Current_num <= 0">
+                        <span class="glyphicon glyphicon-book"></span> 借阅
+                    </button>
+                    <button type="button" class="btn btn-warning" ng-click="reserve()" ng-disabled="book.Current_num > 0">
+                        <span class="glyphicon glyphicon-time"></span> 预约
+                    </button>
+                    <button type="button" class="btn" ng-class="{'btn-default': !isFavorite, 'btn-danger': isFavorite}" ng-click="toggleFavorite()">
+                        <span class="glyphicon" ng-class="{'glyphicon-star-empty': !isFavorite, 'glyphicon-star': isFavorite}"></span> 
+                        {{isFavorite ? '已收藏' : '收藏'}}
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 图书简介 -->
+        <div class="row" style="margin-top: 30px;">
+            <div class="col-md-12">
+                <h3>图书简介</h3>
+                <div class="well">
+                    <p ng-bind-html="book.Brief || '暂无简介'"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 加载中 -->
+    <div class="container text-center" ng-if="loading">
+        <h3>加载中...</h3>
+    </div>
+</div>
+

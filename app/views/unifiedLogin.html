@@ -1,0 +1,115 @@
+<!doctype html>
+<html ng-app="unifiedLoginApp">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="图书管理系统 - 统一登录">
+    <title>图书管理系统 - 登录</title>
+    <!-- 引入库样式 -->
+    <link rel="stylesheet" href="/lib/bootstrap-3.3.6/css/bootstrap.css" />
+    <!-- 引入自定义样式 -->
+    <link rel="stylesheet" href="/static/styles/unifiedLoginStyle.css">
+    <!-- 引入库文件 -->
+    <script src="/lib/jquery-1.9.1.js"></script>
+    <script src="/lib/angular-1.3.0.14/angular.js"></script>
+    <script src="/lib/bootstrap-3.3.6/js/bootstrap.js"></script>
+    <!-- 引入应用配置 -->
+    <script src="/static/scripts/unifiedLogin/unifiedLoginApp.js"></script>
+    <script src="/static/scripts/unifiedLogin/controllers/UnifiedLoginCtrl.js"></script>
+</head>
+
+<body>
+    <div class="unified-login-container" ng-controller="UnifiedLoginCtrl">
+        <div class="login-panel">
+                        <div class="panel-heading">
+                            <h3 class="panel-title text-center">
+                                <span class="glyphicon glyphicon-book"></span> 图书管理系统
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <form name="loginForm" ng-submit="submitLogin(loginForm.$valid)" novalidate>
+                                <!-- 错误提示 -->
+                                <div class="alert alert-danger" ng-show="errorMessage">
+                                    <span class="glyphicon glyphicon-exclamation-sign"></span>
+                                    {{ errorMessage }}
+                                </div>
+                                
+                                <!-- 身份选择 -->
+                                <div class="form-group">
+                                    <label>登录身份</label>
+                                    <div class="btn-group btn-group-justified" data-toggle="buttons">
+                                        <label class="btn btn-default" ng-class="{'active': userType === 'admin'}" ng-click="selectUserType('admin')">
+                                            <input type="radio" name="userType" value="admin" ng-model="userType" required>
+                                            <span class="glyphicon glyphicon-user"></span> 管理员
+                                        </label>
+                                        <label class="btn btn-default" ng-class="{'active': userType === 'student'}" ng-click="selectUserType('student')">
+                                            <input type="radio" name="userType" value="student" ng-model="userType" required>
+                                            <span class="glyphicon glyphicon-education"></span> 学生
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- 账号输入（管理员用用户名，学生用学号） -->
+                                <div class="form-group" ng-class="{'has-error': loginForm.username.$invalid && loginForm.username.$dirty}">
+                                    <label for="username">{{ userType === 'admin' ? '用户名' : '学号' }}</label>
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+                                            <span class="glyphicon glyphicon-user"></span>
+                                        </span>
+                                        <input type="text" 
+                                               class="form-control" 
+                                               id="username" 
+                                               name="username" 
+                                               ng-model="username" 
+                                               placeholder="{{ userType === 'admin' ? '请输入用户名' : '请输入学号' }}" 
+                                               required 
+                                               ng-change="clearError()"
+                                               autofocus>
+                                    </div>
+                                    <span class="help-block" ng-show="loginForm.username.$invalid && loginForm.username.$dirty">
+                                        请输入{{ userType === 'admin' ? '用户名' : '学号' }}
+                                    </span>
+                                </div>
+                                
+                                <!-- 密码输入 -->
+                                <div class="form-group" ng-class="{'has-error': loginForm.password.$invalid && loginForm.password.$dirty}">
+                                    <label for="password">密码</label>
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+                                            <span class="glyphicon glyphicon-lock"></span>
+                                        </span>
+                                        <input type="password" 
+                                               class="form-control" 
+                                               id="password" 
+                                               name="password" 
+                                               ng-model="password" 
+                                               placeholder="请输入密码" 
+                                               required 
+                                               ng-change="clearError()">
+                                    </div>
+                                    <span class="help-block" ng-show="loginForm.password.$invalid && loginForm.password.$dirty">
+                                        请输入密码
+                                    </span>
+                                </div>
+                                
+                                <!-- 登录按钮 -->
+                                <button type="submit" 
+                                        class="btn btn-primary btn-block btn-lg" 
+                                        ng-disabled="isLoading || loginForm.$invalid || !userType">
+                                    <span ng-if="!isLoading">
+                                        <span class="glyphicon glyphicon-log-in"></span> 登录
+                                    </span>
+                                    <span ng-if="isLoading">
+                                        <span class="glyphicon glyphicon-refresh spinning"></span> 登录中...
+                                    </span>
+                                </button>
+                            </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+

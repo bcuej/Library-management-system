@@ -1,0 +1,64 @@
+<h1 class="page-header">预约管理</h1>
+<div class="row">
+    <div class="col-md-12">
+        <div class="alert alert-info">
+            <strong>说明：</strong>
+            <ul style="margin-bottom: 0;">
+                <li>此页面显示所有学生的图书预约情况</li>
+                <li><strong>系统会自动处理预约：</strong>当预约的图书库存大于等于1时，系统会自动为学生办理借阅手续，并发送通知</li>
+                <li>可以取消无效的预约记录</li>
+            </ul>
+        </div>
+        
+        <div ng-if="loading" class="text-center" style="padding: 20px;">
+            <span class="glyphicon glyphicon-refresh glyphicon-spin"></span> 加载中...
+        </div>
+        
+        <div ng-if="!loading">
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th>预约ID</th>
+                        <th>学号</th>
+                        <th>学生姓名</th>
+                        <th>联系电话</th>
+                        <th>图书编号</th>
+                        <th>图书名称</th>
+                        <th>作者</th>
+                        <th>预约日期</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="reservation in reservations">
+                        <td>{{reservation.Reservation_id}}</td>
+                        <td>{{reservation.Student_num}}</td>
+                        <td>{{reservation.Student_name}}</td>
+                        <td>{{reservation.Telephone}}</td>
+                        <td>{{reservation.Book_num}}</td>
+                        <td>{{reservation.Book_name}}</td>
+                        <td>{{reservation.Writer}}</td>
+                        <td>{{formatDate(reservation.Reservation_date)}}</td>
+                        <td>
+                            <span class="label" ng-class="{
+                                'label-warning': reservation.Status === '等待中',
+                                'label-info': reservation.Status === '已通知',
+                                'label-success': reservation.Status === '已借阅',
+                                'label-default': reservation.Status === '已取消'
+                            }">{{reservation.Status}}</span>
+                        </td>
+                        <td>
+                            <span ng-if="reservation.Status === '已借阅'" class="label label-success">已自动借阅</span>
+                            <button class="btn btn-danger btn-xs" ng-click="cancelReservation(reservation)" ng-if="reservation.Status === '等待中'">取消</button>
+                        </td>
+                    </tr>
+                    <tr ng-if="reservations.length === 0">
+                        <td colspan="10" class="text-center">暂无预约记录</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

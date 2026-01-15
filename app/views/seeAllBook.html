@@ -1,0 +1,24 @@
+<h1 class="page-header">查看全部书籍</h1>
+<div class="row">
+    <div class="col-md-12">
+        <div class="alert alert-info">
+            <strong>说明：</strong>
+            <ul style="margin-bottom: 0;">
+                <li>列表中先显示在库书籍，后显示下架书籍</li>
+                <li><span style="color: #999;">灰色字体</span>表示已下架的书籍</li>
+                <li>修改：双击可以修改数据，修改完之后点击修改列的确认修改即可完成修改</li>
+                <li>删除：点击删除列的删除按钮会将书籍下架（不会真正删除数据）</li>
+            </ul>
+        </div>
+        <div class="gridStyle" ng-grid="gridOptions">
+        </div>
+        <div>
+        	<h4>
+        		<span class="label label-warning">修改：双击可以修改数据，修改完之后点击修改列的确认修改即可完成修改</span>
+        	</h4>
+        	<h4>
+				<span class="label label-danger">删除：点击删除列的删除按钮会将书籍下架（不会真正删除数据）</span>
+			</h4>
+		</div>
+    </div>
+</div>

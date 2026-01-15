@@ -1,0 +1,51 @@
+<!doctype html>
+<html ng-app="studentApp">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="图书管理系统 - 学生前台">
+    <title>图书管理系统 - 学生前台</title>
+    <!-- 引入库样式 -->
+    <link rel="stylesheet" href="/lib/bootstrap-3.3.6/css/bootstrap.css" />
+    <!-- 引入自定义样式 -->
+    <link rel="stylesheet" href="/static/styles/studentStyle.css">
+    <!-- 引入库文件 -->
+    <script src="/lib/jquery-1.9.1.js"></script>
+    <script src="/lib/angular-1.3.0.14/angular.js"></script>
+    <script src="/lib/angular-1.3.0.14/angular-route.js"></script>
+    <script src="/lib/bootstrap-3.3.6/js/bootstrap.js"></script>
+    <!-- 引入应用配置 -->
+    <script src="/static/scripts/student/studentApp.js"></script>
+    <script src="/static/scripts/student/services/apiService.js"></script>
+    <script src="/static/scripts/student/services/authService.js"></script>
+    <!-- 引入控制器 -->
+    <script src="/static/scripts/student/controllers/BookListCtrl.js"></script>
+    <script src="/static/scripts/student/controllers/MyBorrowCtrl.js"></script>
+    <script src="/static/scripts/student/controllers/ProfileCtrl.js"></script>
+    <script src="/static/scripts/student/controllers/BookDetailCtrl.js"></script>
+    <script src="/static/scripts/student/controllers/FavoritesCtrl.js"></script>
+    <script src="/static/scripts/student/controllers/ReservationsCtrl.js"></script>
+    <script src="/static/scripts/student/controllers/NotificationsCtrl.js"></script>
+    <script src="/static/scripts/student/controllers/LayoutCtrl.js"></script>
+</head>
+
+<body ng-controller="StudentLayoutCtrl">
+    <!-- 左右分栏布局容器 -->
+    <div class="student-layout-container">
+        <div class="student-layout-wrapper">
+            <!-- 左侧固定侧边栏 -->
+            <div class="student-sidebar" ng-include="'/tpl/student/sidebar.html'">
+            </div>
+            <!-- 右侧动态内容区 -->
+            <div class="student-content-area">
+                <!-- 路由视图容器 -->
+                <div ng-view></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+

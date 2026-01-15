@@ -1,0 +1,66 @@
+<!-- 我的预约页面 -->
+<div class="student-main-container">
+    <!-- 内容区域 -->
+    <div class="container-fluid">
+        <h2>我的预约</h2>
+        <hr>
+        
+        <!-- 加载中 -->
+        <div ng-if="loading" class="text-center">
+            <h3>加载中...</h3>
+        </div>
+        
+        <!-- 预约列表 -->
+        <div ng-if="!loading">
+            <div ng-if="reservations.length === 0" class="alert alert-info">
+                您还没有预约任何图书
+            </div>
+            
+            <table class="table table-striped" ng-if="reservations.length > 0">
+                <thead>
+                    <tr>
+                        <th>图书名称</th>
+                        <th>作者</th>
+                        <th>预约日期</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="reservation in reservations">
+                        <td>
+                            <a href="#/book/{{reservation.Book_num}}" ng-click="viewDetail(reservation.Book_num)">
+                                {{reservation.Book_name}}
+                            </a>
+                        </td>
+                        <td>{{reservation.Writer}}</td>
+                        <td>{{formatDate(reservation.Reservation_date)}}</td>
+                        <td>
+                            <span class="label" ng-class="{
+                                'label-warning': reservation.Status === '等待中',
+                                'label-info': reservation.Status === '已通知',
+                                'label-success': reservation.Status === '已借阅',
+                                'label-default': reservation.Status === '已取消'
+                            }">
+                                {{reservation.Status}}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-danger" 
+                                    ng-click="cancelReservation(reservation)"
+                                    ng-if="reservation.Status === '等待中' || reservation.Status === '已通知'">
+                                <span class="glyphicon glyphicon-remove"></span> 取消预约
+                            </button>
+                            <button class="btn btn-sm btn-primary" 
+                                    ng-click="viewDetail(reservation.Book_num)"
+                                    ng-if="reservation.Status === '已通知' && reservation.Current_num > 0">
+                                <span class="glyphicon glyphicon-book"></span> 去借阅
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

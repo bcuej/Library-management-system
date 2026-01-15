@@ -1,0 +1,49 @@
+<!-- 我的收藏页面 -->
+<div class="student-main-container">
+    <!-- 内容区域 -->
+    <div class="container-fluid">
+        <h2>我的收藏</h2>
+        <hr>
+        
+        <!-- 加载中 -->
+        <div ng-if="loading" class="text-center">
+            <h3>加载中...</h3>
+        </div>
+        
+        <!-- 收藏列表 -->
+        <div ng-if="!loading">
+            <div ng-if="favorites.length === 0" class="alert alert-info">
+                您还没有收藏任何图书
+            </div>
+            
+            <div class="row" ng-if="favorites.length > 0">
+                <div class="col-md-4" ng-repeat="book in favorites">
+                    <div class="panel panel-default">
+                        <div class="panel-body">
+                            <h4><a href="#/book/{{book.Book_num}}" ng-click="viewDetail(book.Book_num)">{{book.Book_name}}</a></h4>
+                            <p><strong>作者：</strong>{{book.Writer}}</p>
+                            <p><strong>分类：</strong>{{book.Sort_name}}</p>
+                            <p><strong>出版社：</strong>{{book.Pub_company}}</p>
+                            <p><strong>价格：</strong>¥{{book.Price}}</p>
+                            <p><strong>库存：</strong>
+                                <span class="label" ng-class="{'label-success': book.Current_num > 0, 'label-danger': book.Current_num <= 0}">
+                                    {{book.Current_num}} / {{book.Total_num}} {{book.Current_num > 0 ? '可借' : '已借完'}}
+                                </span>
+                            </p>
+                            <p ng-if="book.Brief">
+                                <strong>简介：</strong>
+                                <span class="text-muted">{{book.Brief.length > 100 ? (book.Brief.substring(0, 100) + '...') : book.Brief}}</span>
+                            </p>
+                            <div style="margin-top: 10px;">
+                                <button class="btn btn-sm btn-danger" ng-click="removeFavorite(book)">
+                                    <span class="glyphicon glyphicon-remove"></span> 取消收藏
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,54 @@
+<h1 class="page-header">更换密码</h1>
+<div class="row">
+    <form class="form-horizontal" role="form" name="adminForm" ng-submit="changePassword(adminForm.$valid, $event)">
+        <div class="form-group">
+            <label class="col-md-2 control-label">
+                账号：
+            </label>
+            <div class="col-md-5">
+                <input type="text" class="form-control" placeholder="请输入管理员账号……" ng-model="uName" id="uName" name="uName" required autofocus readonly>
+                <span class="help-block text-muted">当前登录的管理员账号</span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-md-2 control-label">
+                旧的密码：
+            </label>
+            <div class="col-md-5">
+                <input type="password" class="form-control" placeholder="请输入旧密码……" ng-model="pswOld" id="pswOld" name="pswOld" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-md-2 control-label">
+                新的密码：
+            </label>
+            <div class="col-md-5">
+                <input type="password" class="form-control" placeholder="请输入新密码（至少6位）……" ng-model="psw" id="psw" name="psw" required ng-minlength="6">
+                <span class="help-block text-danger" ng-show="adminForm.psw.$invalid && adminForm.psw.$dirty">
+                    密码长度至少为6位
+                </span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-md-2 control-label">
+                确认密码：
+            </label>
+            <div class="col-md-5">
+                <input type="password" class="form-control" placeholder="请再输入新密码……" ng-model="pswAgain" id="pswAgain" name="pswAgain" required>
+                <span class="help-block text-danger" ng-show="pswAgain && psw !== pswAgain">
+                    两次输入的密码不一致
+                </span>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-5">
+                <button class="btn btn-primary" type="submit" ng-disabled="adminForm.$invalid || psw !== pswAgain">
+                    <span class="glyphicon glyphicon-ok"></span> 确定
+                </button>
+                <button class="btn btn-default" type="button" ng-click="resetForm()">
+                    <span class="glyphicon glyphicon-refresh"></span> 重置
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

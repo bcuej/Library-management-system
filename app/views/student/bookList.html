@@ -1,0 +1,152 @@
+<!-- 图书列表页面 -->
+<div class="student-main-container">
+    <!-- 主要内容区域 -->
+    <div class="container-fluid">
+        <!-- 搜索和筛选区域 -->
+        <div class="row search-section">
+            <div class="col-md-12">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <form class="form-inline">
+                            <!-- 分类筛选 -->
+                            <div class="form-group">
+                                <label for="bookType">分类：</label>
+                                <select class="form-control" 
+                                        id="bookType" 
+                                        ng-model="selectedTypeId" 
+                                        ng-change="onTypeChange()">
+                                    <option ng-repeat="type in bookTypes" value="{{ type.Sort_id }}">
+                                        {{ type.Sort_name }}
+                                    </option>
+                                </select>
+                            </div>
+                            
+                            <!-- 关键词搜索 -->
+                            <div class="form-group">
+                                <label for="searchKeyword">搜索：</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="searchKeyword" 
+                                       placeholder="输入书名或作者" 
+                                       ng-model="searchKeyword">
+                            </div>
+                            
+                            <!-- 搜索按钮 -->
+                            <button type="button" 
+                                    class="btn btn-primary" 
+                                    ng-click="searchBooks()">
+                                <span class="glyphicon glyphicon-search"></span> 搜索
+                            </button>
+                            
+                            <!-- 重置按钮 -->
+                            <button type="button" 
+                                    class="btn btn-default" 
+                                    ng-click="searchKeyword=''; selectedTypeId=''; searchBooks()">
+                                <span class="glyphicon glyphicon-refresh"></span> 重置
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 图书列表 -->
+        <div class="row">
+            <div class="col-md-12">
+                <!-- 加载提示 -->
+                <div class="text-center" ng-if="isLoading">
+                    <span class="glyphicon glyphicon-refresh spinning"></span> 加载中...
+                </div>
+                
+                <!-- 图书列表 -->
+                <div ng-if="!isLoading">
+                    <div class="alert alert-info" ng-if="filteredBooks.length === 0">
+                        <span class="glyphicon glyphicon-info-sign"></span> 暂无图书数据
+                    </div>
+                    
+                    <div class="row book-list-row" ng-if="filteredBooks.length > 0">
+                        <div class="col-md-4 book-list-col" ng-repeat="book in filteredBooks">
+                            <div class="panel panel-default book-item">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">{{ book.Book_name }}</h4>
+                                </div>
+                                <div class="panel-body">
+                                    <h4><a href="#/book/{{book.Book_num}}" ng-click="viewDetail(book.Book_num)">{{ book.Book_name }}</a></h4>
+                                    <p><strong>作者：</strong>{{ book.Writer }}</p>
+                                    <p><strong>出版社：</strong>{{ book.Pub_company }}</p>
+                                    <p><strong>出版日期：</strong>{{ book.Pub_date }}</p>
+                                    <p><strong>价格：</strong>¥{{ book.Price }}</p>
+                                    <p><strong>库存：</strong>
+                                        <span class="label" ng-class="{'label-success': book.Current_num > 0, 'label-danger': book.Current_num === 0}">
+                                            {{ book.Current_num }} / {{ book.Total_num }}
+                                        </span>
+                                    </p>
+                                    <p ng-if="book.Brief">
+                                        <strong>简介：</strong>
+                                        <span class="text-muted">{{ book.Brief.length > 50 ? (book.Brief.substring(0, 50) + '...') : book.Brief }}</span>
+                                    </p>
+                                </div>
+                                <div class="panel-footer">
+                                    <!-- 横向按钮组 -->
+                                    <div class="btn-group btn-group-justified book-action-buttons" role="group">
+                                        <button class="btn btn-info" 
+                                                ng-click="viewDetail(book.Book_num)"
+                                                title="查看详情">
+                                            <span class="glyphicon glyphicon-eye-open"></span> 详情
+                                        </button>
+                                        <button class="btn btn-primary" 
+                                                ng-click="borrowBook(book)"
+                                                ng-disabled="!isBookAvailable(book)"
+                                                title="借阅图书">
+                                            <span class="glyphicon glyphicon-book"></span> 
+                                            {{ isBookAvailable(book) ? '借阅' : '已借完' }}
+                                        </button>
+                                        <button class="btn" 
+                                                ng-class="{'btn-warning': !book.isReserved, 'btn-default': book.isReserved}"
+                                                ng-click="reserveBook(book)"
+                                                ng-disabled="book.isReserved || isBookAvailable(book)"
+                                                title="预约图书">
+                                            <span class="glyphicon" ng-class="{'glyphicon-time': !book.isReserved, 'glyphicon-ok': book.isReserved}"></span> 
+                                            {{ book.isReserved ? '已预约' : '预约' }}
+                                        </button>
+                                        <button class="btn" 
+                                                ng-class="{'btn-default': !book.isFavorite, 'btn-danger': book.isFavorite}"
+                                                ng-click="toggleFavorite(book)"
+                                                title="收藏图书">
+                                            <span class="glyphicon" ng-class="{'glyphicon-star-empty': !book.isFavorite, 'glyphicon-star': book.isFavorite}"></span> 
+                                            {{ book.isFavorite ? '已收藏' : '收藏' }}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 分页控件 -->
+                    <div class="text-center" ng-if="getTotalPages() > 1">
+                        <ul class="pagination">
+                            <li ng-class="{'disabled': currentPage === 1}">
+                                <a href="#" ng-click="currentPage = 1; pageChanged()">首页</a>
+                            </li>
+                            <li ng-class="{'disabled': currentPage === 1}">
+                                <a href="#" ng-click="currentPage = currentPage - 1; pageChanged()" ng-if="currentPage > 1">上一页</a>
+                                <span ng-if="currentPage === 1">上一页</span>
+                            </li>
+                            <li class="active">
+                                <span>第 {{ currentPage }} 页 / 共 {{ getTotalPages() }} 页</span>
+                            </li>
+                            <li ng-class="{'disabled': currentPage >= getTotalPages()}">
+                                <a href="#" ng-click="currentPage = currentPage + 1; pageChanged()" ng-if="currentPage < getTotalPages()">下一页</a>
+                                <span ng-if="currentPage >= getTotalPages()">下一页</span>
+                            </li>
+                            <li ng-class="{'disabled': currentPage >= getTotalPages()}">
+                                <a href="#" ng-click="currentPage = getTotalPages(); pageChanged()">末页</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

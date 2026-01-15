@@ -1,0 +1,169 @@
+<!-- 个人信息页面 -->
+<div class="student-main-container">
+    <!-- 主要内容区域 -->
+    <div class="container-fluid">
+        <div class="page-header">
+            <h2>
+                <span class="glyphicon glyphicon-user"></span> 个人信息
+            </h2>
+        </div>
+        
+        <!-- 加载提示 -->
+        <div class="text-center" ng-if="isLoading">
+            <span class="glyphicon glyphicon-refresh spinning"></span> 加载中...
+        </div>
+        
+        <!-- 个人信息显示和编辑 -->
+        <div ng-if="!isLoading" class="row">
+            <div class="col-md-8 col-md-offset-2">
+                <!-- 基本信息 -->
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">基本信息</h4>
+                    </div>
+                    <div class="panel-body">
+                        <div ng-if="!isEditing">
+                            <dl class="dl-horizontal">
+                                <dt>学号：</dt>
+                                <dd>{{ userInfo.Student_num || '-' }}</dd>
+                                
+                                <dt>姓名：</dt>
+                                <dd>{{ userInfo.Student_name || '-' }}</dd>
+                                
+                                <dt>性别：</dt>
+                                <dd>{{ userInfo.Sex || '-' }}</dd>
+                                
+                                <dt>学院：</dt>
+                                <dd>{{ userInfo.Academy_name || '-' }}</dd>
+                                
+                                <dt>班级：</dt>
+                                <dd>{{ userInfo.Class_name || '-' }}</dd>
+                                
+                                <dt>联系电话：</dt>
+                                <dd>{{ userInfo.Telephone || '-' }}</dd>
+                                
+                                <dt>邮箱：</dt>
+                                <dd>{{ userInfo.Email || '-' }}</dd>
+                                
+                                <dt>已借数量：</dt>
+                                <dd>{{ userInfo.Lended_num || 0 }}</dd>
+                                
+                                <dt>注册日期：</dt>
+                                <dd>{{ userInfo.Create_date || '-' }}</dd>
+                            </dl>
+                            <button class="btn btn-primary" ng-click="startEdit()">
+                                <span class="glyphicon glyphicon-edit"></span> 编辑信息
+                            </button>
+                        </div>
+                        
+                        <!-- 编辑模式 -->
+                        <form ng-if="isEditing" name="editForm">
+                            <div class="form-group">
+                                <label>联系电话：</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       ng-model="editedInfo.Telephone" 
+                                       placeholder="请输入联系电话">
+                            </div>
+                            <div class="form-group">
+                                <label>邮箱：</label>
+                                <input type="email" 
+                                       class="form-control" 
+                                       ng-model="editedInfo.Email" 
+                                       placeholder="请输入邮箱">
+                            </div>
+                            <div class="form-group">
+                                <button type="button" 
+                                        class="btn btn-success" 
+                                        ng-click="saveProfile()">
+                                    <span class="glyphicon glyphicon-ok"></span> 保存
+                                </button>
+                                <button type="button" 
+                                        class="btn btn-default" 
+                                        ng-click="cancelEdit()">
+                                    <span class="glyphicon glyphicon-remove"></span> 取消
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- 修改密码 -->
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">修改密码</h4>
+                    </div>
+                    <div class="panel-body">
+                        <div ng-if="!isChangingPassword">
+                            <p class="text-muted">点击下方按钮修改登录密码</p>
+                            <button class="btn btn-warning" ng-click="startChangePassword()">
+                                <span class="glyphicon glyphicon-lock"></span> 修改密码
+                            </button>
+                        </div>
+                        
+                        <!-- 修改密码表单 -->
+                        <form ng-if="isChangingPassword" 
+                              name="passwordForm" 
+                              ng-submit="savePassword(passwordForm.$valid, $event)" 
+                              novalidate>
+                            <div class="form-group">
+                                <label>原密码：</label>
+                                <input type="password" 
+                                       class="form-control" 
+                                       name="oldPassword"
+                                       ng-model="passwordData.oldPassword" 
+                                       placeholder="请输入原密码" 
+                                       required>
+                            </div>
+                            <div class="form-group">
+                                <label>新密码：</label>
+                                <input type="password" 
+                                       class="form-control" 
+                                       name="newPassword"
+                                       ng-model="passwordData.newPassword" 
+                                       placeholder="请输入新密码（至少6位）" 
+                                       required 
+                                       ng-minlength="6">
+                                <span class="help-block text-danger" 
+                                      ng-if="passwordForm.newPassword.$dirty && passwordForm.newPassword.$error.minlength">
+                                    密码长度至少为6位
+                                </span>
+                            </div>
+                            <div class="form-group">
+                                <label>确认新密码：</label>
+                                <input type="password" 
+                                       class="form-control" 
+                                       name="confirmPassword"
+                                       ng-model="passwordData.confirmPassword" 
+                                       placeholder="请再次输入新密码" 
+                                       required
+                                       ng-minlength="6">
+                                <span class="help-block text-danger" 
+                                      ng-if="passwordData.confirmPassword && passwordData.newPassword && passwordData.newPassword !== passwordData.confirmPassword">
+                                    两次输入的密码不一致
+                                </span>
+                                <span class="help-block text-danger" 
+                                      ng-if="passwordForm.confirmPassword.$dirty && passwordForm.confirmPassword.$error.minlength">
+                                    密码长度至少为6位
+                                </span>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" 
+                                        class="btn btn-success" 
+                                        ng-disabled="passwordForm.$invalid || (passwordData.newPassword && passwordData.confirmPassword && passwordData.newPassword !== passwordData.confirmPassword)">
+                                    <span class="glyphicon glyphicon-ok"></span> 保存
+                                </button>
+                                <button type="button" 
+                                        class="btn btn-default" 
+                                        ng-click="cancelChangePassword()">
+                                    <span class="glyphicon glyphicon-remove"></span> 取消
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

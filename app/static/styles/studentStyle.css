@@ -1,0 +1,739 @@
+/**
+ * 学生前台样式文件
+ */
+
+/* 全局样式 */
+body {
+    padding: 0;
+    margin: 0;
+    background-color: #f5f5f5;
+    overflow: hidden;
+}
+
+/* 学生布局容器 */
+.student-layout-container {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.student-layout-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* 左侧固定侧边栏 */
+.student-sidebar {
+    width: 250px;
+    min-width: 250px;
+    height: 100vh;
+    background-color: #ffffff;
+    border-right: 1px solid #e0e0e0;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+}
+
+.student-sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+/* 侧边栏顶部标题 */
+.student-sidebar .sidebar-header {
+    padding: 20px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    text-align: center;
+}
+
+.student-sidebar .sidebar-header h3 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.student-sidebar .sidebar-subtitle {
+    margin: 0;
+    font-size: 12px;
+    color: #999;
+}
+
+/* 学生侧边栏导航菜单 */
+.student-sidebar .sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 0;
+}
+
+.student-sidebar .nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.student-sidebar .nav-menu li {
+    margin: 0;
+}
+
+.student-sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #666;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.student-sidebar .nav-link:hover {
+    background-color: #f5f5f5;
+    color: #333;
+    text-decoration: none;
+}
+
+.student-sidebar .nav-menu li.active > .nav-link {
+    background-color: #f0f7ff;
+    color: #1890ff;
+    border-left-color: #1890ff;
+    font-weight: 500;
+}
+
+.student-sidebar .nav-icon {
+    width: 20px;
+    margin-right: 10px;
+}
+
+.student-sidebar .nav-text {
+    flex: 1;
+}
+
+/* 学生侧边栏底部 */
+.student-sidebar .sidebar-footer {
+    padding: 15px;
+    border-top: 1px solid #f0f0f0;
+    background-color: #fafafa;
+}
+
+.student-sidebar .student-info {
+    margin-bottom: 10px;
+}
+
+.student-sidebar .student-name {
+    display: flex;
+    align-items: center;
+    color: #333;
+    font-size: 14px;
+    padding: 5px 0;
+}
+
+.student-sidebar .student-name .glyphicon {
+    margin-right: 8px;
+    color: #666;
+}
+
+.student-sidebar .sidebar-actions {
+    margin-top: 10px;
+}
+
+.student-sidebar .logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 8px 15px;
+    color: #ff4d4f;
+    text-decoration: none;
+    border: 1px solid #ff4d4f;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.student-sidebar .logout-btn:hover {
+    background-color: #ff4d4f;
+    color: #fff;
+    text-decoration: none;
+}
+
+.student-sidebar .logout-btn .glyphicon {
+    margin-right: 5px;
+}
+
+/* 右侧内容区域 */
+.student-content-area {
+    flex: 1;
+    margin-left: 250px;
+    height: 100vh;
+    overflow-y: auto;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+/* 学生登录页面样式 */
+.student-login-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.login-panel {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+}
+
+.login-panel .panel-heading {
+    background-color: #667eea;
+    color: white;
+    border-bottom: none;
+}
+
+.login-panel .panel-heading h3 {
+    margin: 0;
+    font-weight: bold;
+}
+
+.login-panel .panel-body {
+    padding: 30px;
+}
+
+/* 旋转动画（用于加载图标） */
+.spinning {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 学生主页面样式 */
+.student-main-container {
+    min-height: calc(100vh - 40px);
+    background-color: #fff;
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 隐藏导航栏（已改为侧边栏布局） */
+.navbar {
+    display: none !important;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+/* 用户下拉菜单样式 */
+.navbar .dropdown-toggle {
+    cursor: pointer;
+    padding: 10px 15px;
+}
+
+.navbar .dropdown-toggle:hover {
+    background-color: #e7e7e7;
+}
+
+.navbar .dropdown-menu {
+    min-width: 180px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border: 1px solid #ddd;
+}
+
+.navbar .dropdown-menu li a {
+    padding: 8px 20px;
+    display: block;
+    clear: both;
+    font-weight: normal;
+    line-height: 1.42857143;
+    color: #333;
+    white-space: nowrap;
+}
+
+.navbar .dropdown-menu li a:hover {
+    background-color: #f5f5f5;
+    color: #262626;
+}
+
+.navbar .dropdown-menu li a .glyphicon {
+    margin-right: 8px;
+}
+
+.navbar .dropdown-menu .divider {
+    height: 1px;
+    margin: 9px 0;
+    overflow: hidden;
+    background-color: #e5e5e5;
+}
+
+/* 退出登录按钮样式 */
+.navbar .logout-btn {
+    color: #d9534f;
+    font-weight: bold;
+    padding: 10px 15px;
+}
+
+.navbar .logout-btn:hover {
+    color: #c9302c;
+    background-color: #f5f5f5;
+}
+
+.navbar .logout-btn .glyphicon {
+    margin-right: 5px;
+}
+
+/* 搜索区域样式 */
+.search-section {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.search-section .panel {
+    border-radius: 5px;
+}
+
+.search-section .form-inline .form-group {
+    margin-right: 15px;
+}
+
+/* 图书列表容器样式 - 确保卡片高度和宽度一致 */
+.book-list-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -15px;
+    margin-right: -15px;
+}
+
+.book-list-col {
+    display: flex;
+    margin-bottom: 20px;
+    padding-left: 15px;
+    padding-right: 15px;
+    /* 确保每行3个卡片，宽度一致 */
+    width: 33.333333%;
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
+}
+
+/* 响应式：中等屏幕 */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .book-list-col {
+        width: 33.333333%;
+        flex: 0 0 33.333333%;
+        max-width: 33.333333%;
+    }
+}
+
+/* 响应式：平板屏幕 */
+@media (min-width: 768px) and (max-width: 991px) {
+    .book-list-col {
+        width: 50%;
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+/* 响应式：手机屏幕 */
+@media (max-width: 767px) {
+    .book-list-col {
+        width: 100%;
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* 图书列表样式 */
+.book-item {
+    margin-bottom: 0; /* 移除底部边距，由 .book-list-col 控制 */
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* 确保宽度填充整个列 */
+    height: 550px; /* 设置固定高度，确保所有卡片一致 */
+    min-height: 550px;
+    max-height: 550px;
+}
+
+.book-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.book-item .panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 550px;
+    max-height: 550px;
+}
+
+.book-item .panel-heading {
+    background-color: #f8f9fa;
+    font-weight: bold;
+    flex-shrink: 0; /* 防止头部收缩 */
+}
+
+.book-item .panel-body {
+    flex: 1; /* 让body占据剩余空间 */
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    overflow: hidden; /* 防止内容溢出 */
+}
+
+.book-item .panel-body h4 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    min-height: 44px; /* 确保标题区域高度一致 */
+}
+
+.book-item .panel-body h4 a {
+    color: #333;
+    text-decoration: none;
+}
+
+.book-item .panel-body h4 a:hover {
+    color: #667eea;
+    text-decoration: none;
+}
+
+.book-item .panel-body p {
+    margin-bottom: 8px;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.book-item .panel-body p:last-child {
+    flex: 1; /* 让简介占据剩余空间 */
+    margin-bottom: 0;
+}
+
+.book-item .panel-body .text-muted {
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* 限制显示3行 */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 4.5em; /* 3行文本的大概高度 */
+    line-height: 1.5em;
+}
+
+.book-item .panel-footer {
+    background-color: #fff;
+    border-top: 1px solid #ddd;
+    padding: 15px;
+    flex-shrink: 0; /* 防止底部收缩 */
+}
+
+.book-item .panel-footer .btn-group {
+    width: 100%;
+    display: flex;
+}
+
+/* 图书操作按钮样式 - 横向布局 */
+.book-action-buttons {
+    margin-bottom: 0;
+    display: flex;
+    width: 100%;
+}
+
+.book-action-buttons .btn {
+    padding: 10px 8px;
+    font-size: 13px;
+    min-height: 45px;
+    flex: 1;
+    white-space: normal;
+    word-wrap: break-word;
+    line-height: 1.3;
+    border-radius: 4px;
+    margin: 0 2px;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.book-action-buttons .btn:first-child {
+    margin-left: 0;
+}
+
+.book-action-buttons .btn:last-child {
+    margin-right: 0;
+}
+
+.book-action-buttons .btn .glyphicon {
+    margin-right: 4px;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+/* 确保按钮内容垂直居中并允许换行 */
+.book-action-buttons .btn > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+/* 响应式：小屏幕时按钮文字可能换行 */
+@media (max-width: 768px) {
+    .book-action-buttons .btn {
+        padding: 8px 4px;
+        font-size: 11px;
+        min-height: 50px;
+    }
+    
+    .book-action-buttons .btn .glyphicon {
+        margin-right: 2px;
+        font-size: 11px;
+    }
+}
+
+/* 表格样式 */
+.table-responsive {
+    background-color: white;
+    border-radius: 5px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.table thead {
+    background-color: #f8f9fa;
+}
+
+.table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* 页面标题样式 */
+.page-header {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ddd;
+}
+
+.page-header h2 {
+    margin: 0;
+    color: #333;
+}
+
+/* 面板样式 */
+.panel {
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.panel-heading {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+}
+
+/* 表单样式 */
+.form-group label {
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* 按钮样式 */
+.btn {
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+    background-color: #667eea;
+    border-color: #667eea;
+}
+
+.btn-primary:hover {
+    background-color: #5568d3;
+    border-color: #5568d3;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .student-login-container {
+        padding: 20px;
+    }
+    
+    .login-panel .panel-body {
+        padding: 20px;
+    }
+    
+    .search-section .form-inline .form-group {
+        display: block;
+        margin-bottom: 10px;
+    }
+    
+    .book-item {
+        margin-bottom: 0;
+        height: auto;
+        min-height: auto;
+        max-height: none;
+    }
+    
+    .book-list-col {
+        margin-bottom: 15px;
+        width: 100%;
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .book-item .panel {
+        min-height: auto;
+        max-height: none;
+    }
+}
+
+/* 工具类 */
+.text-center {
+    text-align: center;
+}
+
+.margin-top-20 {
+    margin-top: 20px;
+}
+
+.margin-bottom-20 {
+    margin-bottom: 20px;
+}
+
+/* 消息通知页面样式 */
+.notification-item {
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+    margin-bottom: 5px;
+}
+
+.notification-item:hover {
+    background-color: #f5f5f5;
+    border-left-color: #337ab7;
+    transform: translateX(5px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.notification-item.list-group-item-info {
+    border-left-color: #5bc0de;
+    background-color: #d9edf7;
+}
+
+.notification-item.list-group-item-read {
+    opacity: 0.85;
+}
+
+.notification-item .list-group-item-heading {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.notification-item .list-group-item-text {
+    margin-bottom: 8px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* 通知详情弹窗样式 */
+.notification-detail {
+    padding: 10px 0;
+}
+
+.notification-detail .form-group {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.notification-detail .form-group:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.notification-detail label {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 8px;
+    display: block;
+    font-weight: 600;
+}
+
+.notification-detail .form-control-static {
+    font-size: 14px;
+    color: #555;
+    padding: 8px 0;
+    line-height: 1.6;
+}
+
+.notification-content {
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 15px;
+    margin-top: 10px;
+    min-height: 100px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.notification-content p {
+    margin: 0;
+    line-height: 1.8;
+    color: #333;
+    font-size: 14px;
+}
+
+#notificationDetailModal .modal-header {
+    background-color: #f5f5f5;
+    border-bottom: 2px solid #ddd;
+    padding: 15px 20px;
+}
+
+#notificationDetailModal .modal-title {
+    font-weight: bold;
+    color: #333;
+    font-size: 18px;
+}
+
+#notificationDetailModal .modal-body {
+    padding: 20px;
+}
+
+#notificationDetailModal .modal-footer {
+    border-top: 1px solid #ddd;
+    background-color: #f9f9f9;
+    padding: 15px 20px;
+}
