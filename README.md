@@ -198,6 +198,10 @@ Books-Management-System-master/
 - 使用 UI-Router 实现嵌套路由和视图分离
 - 使用 Grunt 进行自动化构建和开发环境配置
 
+## 🔗 视频链接
+
+https://www.bilibili.com/video/BV13bkwB8Eby/
+
 ## 📄 许可证
 
 本项目仅供学习和研究使用。
