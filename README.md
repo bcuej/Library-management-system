@@ -4,6 +4,8 @@
 
 ![登录界面截图](picture/login.png)
 ![后台管理界面截图](picture/admin.png)
+![学生登录界面](picture/student.png)
+
 
 ## 📖 项目简介
 
